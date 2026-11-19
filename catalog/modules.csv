@@ -1,0 +1,10 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+2301,dma_chunk_count_u32,utility,general_helpers,products/families/utility/general_helpers/2301_dma_chunk_count_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2302,dma_last_chunk_u32,utility,general_helpers,products/families/utility/general_helpers/2302_dma_last_chunk_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2309,dma_descriptor_span_u32,utility,general_helpers,products/families/utility/general_helpers/2309_dma_descriptor_span_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4433,opt_budget_remaining_u32,utility,general_helpers,products/families/utility/general_helpers/4433_opt_budget_remaining_u32,0,0,0,false,medium,utility subfamily name rule; inspect contract
+4436,opt_stagnation_count_u32,utility,general_helpers,products/families/utility/general_helpers/4436_opt_stagnation_count_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4727,eeprom_min_wear_slot_u32,utility,general_helpers,products/families/utility/general_helpers/4727_eeprom_min_wear_slot_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4728,eeprom_max_wear_slot_u32,utility,general_helpers,products/families/utility/general_helpers/4728_eeprom_max_wear_slot_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4741,transfer_chunk_count_u32,utility,general_helpers,products/families/utility/general_helpers/4741_transfer_chunk_count_u32,0,0,0,false,medium,utility subfamily name rule; inspect contract
+4801,pool_block_index_u32,utility,general_helpers,products/families/utility/general_helpers/4801_pool_block_index_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
