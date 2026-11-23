@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_eeprom_max_wear_slot_u32.h"
 #include <assert.h>
 #include <stdint.h>

@@ -70,6 +70,11 @@ if(BUILD_TESTING AND BUILD_ARCHIVED_MODULE_TESTS)
       # Test-only candidate artifacts do not validate a project implementation.
       continue()
     endif()
+    file(READ "${test_source}" test_contents)
+    if(test_contents MATCHES "__int128|__uint128_t" AND NOT BUILD_INT128_REFERENCE_TESTS)
+      # Optional wide-reference sources are not strict ISO C99 tests.
+      continue()
+    endif()
     file(RELATIVE_PATH relative_test "${CMAKE_CURRENT_SOURCE_DIR}/modules" "${test_source}")
     string(REGEX REPLACE "[^A-Za-z0-9_]" "_" unique_test_name "${relative_test}")
     set(test_target "${PROJECT_NAME}_module_${unique_test_name}")
