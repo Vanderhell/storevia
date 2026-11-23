@@ -1,5 +1,6 @@
 #include "../include/pc_opt_stagnation_count_u32.h"
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
 
 int main(void)
