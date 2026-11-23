@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Storevia — Buffers, DMA, storage and transfer sizing"></p>
+<p align="center"><img src="assets/banner.svg" alt="Storevia"></p>
 
 # Storevia
 
-**Buffers, DMA, storage and transfer sizing.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
