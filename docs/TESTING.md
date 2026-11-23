@@ -41,11 +41,6 @@ seven root tests above are the canonical direct API tests.
 - GCC 13.3.0 on Ubuntu 24.04 via WSL, UBSan: **14/14 PASS**.
 - The seven implementation translation units also compiled with strict GCC and Clang through `storevia_module_sources`.
 
-The complete Collection II host matrix now passes: GCC and Clang Debug/Release
-were run across all 17 projects; MSVC Debug/Release and GCC ASan/UBSan were
-verified by a combination of local runs and the corresponding private
-repository GitHub Actions jobs. Storevia's rows above were executed locally.
-
 ## ESP32-S3
 
 - Historical COM36 ESP32-S3 result: `STOREVIA_ALL7_PASS`, seven root CTest
