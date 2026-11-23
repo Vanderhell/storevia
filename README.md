@@ -26,7 +26,7 @@ See [API reference](docs/API_REFERENCE.md), [Testing](docs/TESTING.md), [Family 
 
 ## Embedded validation
 
-Historical COM36 ESP32-S3 marker `STOREVIA_ALL7_PASS`: all seven root-test programs (one direct test per API) passed on 2026-11-19. COM36 was disconnected during the expanded 2026-11-23 validation; the added 100,000-case EEPROM tests are not HW-verified. Per-API cycles and isolated library memory are not measured.
+Historical COM36 ESP32-S3 project-suite marker `STOREVIA_ALL7_PASS` covered seven compiled root test programs on 2026-11-19. This is historical suite evidence, not current hardware verification; current status: **HW NOT VERIFIED**. Per-API cycles and isolated library flash/RAM/stack measurements are **NOT MEASURED**.
 
 ## Suggested repository topics
 

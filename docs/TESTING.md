@@ -35,13 +35,16 @@ seven root tests above are the canonical direct API tests.
 - GCC 16.1.0 strict C99, Release: **14/14 PASS**.
 - Clang 22.1.8 strict C99, Debug: **14/14 PASS**.
 - Clang 22.1.8 strict C99, Release: **14/14 PASS**.
-- GCC ASan and UBSan on this revision: **NOT RUN** (Windows sanitizer runtimes are unavailable in the active environment).
-- MSVC Debug and Release: **NOT RUN** in this turn.
+- MSVC 19.44 / Visual Studio 2022, Debug: **14/14 PASS**.
+- MSVC 19.44 / Visual Studio 2022, Release: **14/14 PASS**.
+- GCC 13.3.0 on Ubuntu 24.04 via WSL, ASan: **14/14 PASS**.
+- GCC 13.3.0 on Ubuntu 24.04 via WSL, UBSan: **14/14 PASS**.
 - The seven implementation translation units also compiled with strict GCC and Clang through `storevia_module_sources`.
 
-The CMake configuration was modified to register the preserved standalone
-module tests. The complete generated Collection II matrix has not yet been
-re-run with this expanded registration.
+The complete Collection II host matrix now passes: GCC and Clang Debug/Release
+were run across all 17 projects; MSVC Debug/Release and GCC ASan/UBSan were
+verified by a combination of local runs and the corresponding private
+repository GitHub Actions jobs. Storevia's rows above were executed locally.
 
 ## ESP32-S3
 

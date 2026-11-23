@@ -19,7 +19,9 @@
 
 ## Remaining limitations
 
-- ASan/UBSan and MSVC have not been run on the current tree.
+- GCC ASan/UBSan and MSVC Debug/Release passed for Storevia on the current
+  tree; the full 17-project host matrix also passed using local runs and
+  private-repository CI evidence.
 - The updated expanded test set was not run on HW because COM36 was absent.
 - Hardware PASS evidence is historical and predates the added EEPROM randomized
   test cases; current expanded tests are host-only verified.
