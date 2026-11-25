@@ -1,55 +1,23 @@
-# Storevia Testing
+# Testing Storevia
 
-## Reproduce the strict C99 host checks
+## Strict C99 checks
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DBUILD_ARCHIVED_MODULE_TESTS=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
+cmake -S . -B build -DSTOREVIA_BUILD_TESTS=ON -DSTOREVIA_BUILD_ARCHIVED_MODULE_TESTS=ON -DSTOREVIA_BUILD_MODULE_SOURCE_CHECKS=ON -DSTOREVIA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-The same commands with a separate `build-release` directory and
-`-DCMAKE_BUILD_TYPE=Release` run the Release configuration. Test targets keep
-assertions active in Release (`-UNDEBUG` or `/UNDEBUG`).
+Repeat in a separate directory with `-DCMAKE_BUILD_TYPE=Release`. CMake keeps test checks active under `NDEBUG` using `-UNDEBUG` or `/UNDEBUG`.
 
-## Direct API test map
+## Current revision results
 
-| Public API | Direct root test | Cases |
-|---|---|---|
-| `pc_dma_chunk_count_u32` | `tests/2301_dma-chunk-count-u32_differential.c` | Empty transfer, zero chunk rejection, edge values, 1,000,000 seeded cases and quotient invariants |
-| `pc_dma_last_chunk_u32` | `tests/2302_dma-last-chunk-u32_differential.c` | Empty/invalid inputs, exact multiples, partial chunks, 1,000,000 seeded cases |
-| `pc_dma_descriptor_span_u32` | `tests/2309_dma-descriptor-span-u32_differential.c` | Descriptor bounds, final partial chunk, output-pointer alias rejection, 1,000,000 seeded cases |
-| `pc_opt_stagnation_count_u32` | `tests/4436_opt-stagnation-count-u32_test_stagnation_count.c` | Reset/increment transitions, saturation, NULL and 1,000,000 deterministic updates |
-| `pc_eeprom_min_wear_slot_u32` | `tests/4727_eeprom-min-wear-slot-u32_test.c` | Empty/single/multiple values, ties, extrema, NULL and 100,000 seeded arrays |
-| `pc_eeprom_max_wear_slot_u32` | `tests/4728_eeprom-max-wear-slot-u32_test.c` | Empty/single/multiple values, ties, extrema, NULL and 100,000 seeded arrays |
-| `pc_pool_block_index_u32` | `tests/4801_pool-block-index-u32_test_c.c` | Alignment, zero parameters, out-of-range indices and 100,000 seeded cases |
+- GCC 16.1.0, strict warnings, Debug and Release: **22/22 CTest PASS** for each configuration.
+- GCC preserved module source compile target: **PASS**.
+- GCC Release installed-package consumer: **1/1 CTest PASS**.
+- Clang/MSVC Debug/Release, GCC AddressSanitizer/UndefinedBehaviorSanitizer, and remote final-commit Actions: **NOT RUN** yet.
+- Each of the 7 public APIs has a direct test source listed in [API Reference](API_REFERENCE.md), with deterministic boundary/reference cases. These test files must be executed on this namespaced revision before a PASS is reported.
 
-In addition, the same seven original module test programs are registered as
-separate `module_*` CTest entries when `BUILD_ARCHIVED_MODULE_TESTS=ON`. They
-are retained as provenance and duplicate basic/differential coverage; the
-seven root tests above are the canonical direct API tests.
+## Hardware
 
-## Current host execution (2026-11-23)
-
-- GCC 16.1.0 strict C99, Debug: **14/14 CTest entries PASS**.
-- GCC 16.1.0 strict C99, Release: **14/14 PASS**.
-- Clang 22.1.8 strict C99, Debug: **14/14 PASS**.
-- Clang 22.1.8 strict C99, Release: **14/14 PASS**.
-- MSVC 19.44 / Visual Studio 2022, Debug: **14/14 PASS**.
-- MSVC 19.44 / Visual Studio 2022, Release: **14/14 PASS**.
-- GCC 13.3.0 on Ubuntu 24.04 via WSL, ASan: **14/14 PASS**.
-- GCC 13.3.0 on Ubuntu 24.04 via WSL, UBSan: **14/14 PASS**.
-- The seven implementation translation units also compiled with strict GCC and Clang through `storevia_module_sources`.
-
-## ESP32-S3
-
-- Historical COM36 ESP32-S3 result: `STOREVIA_ALL7_PASS`, seven root CTest
-  programs passed on 2026-11-19. The seven root programs map one-to-one to the
-  APIs in the table above.
-- That hardware firmware predates the additional 100,000-case EEPROM tests
-  added on 2026-11-23; those added cases have host-only verification so far.
-- Current device inventory on 2026-11-23 found only COM1; COM36 was not
-  connected. Current expanded test firmware was therefore **NOT RUN** on HW.
-- Historical binary and whole-sketch static RAM are recorded in
-  `../../validation/esp32-results.csv`; they are test-firmware metrics, not
-  isolated library footprint. Per-API cycles and stack usage are NOT MEASURED.
+ESP32-S3 current revision API-level result: **HW NOT VERIFIED**. Historical suite-level results are not treated as this revision's hardware pass. Per-API cycle and isolated-memory metrics remain unmeasured.

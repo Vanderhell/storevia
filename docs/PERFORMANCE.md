@@ -1,22 +1,7 @@
-# Storevia Performance and Memory
+# Performance and memory
 
-## Historical ESP32-S3 project build
+Per-API ESP32-S3 cycle measurements: **NOT MEASURED** for the current revision. Isolated library flash, static RAM, and stack usage: **NOT MEASURED**.
 
-The historical COM36 test firmware reported a binary size of **314,288 bytes**
-and static RAM of **22,200 bytes** on 2026-11-19. The static RAM value is
-whole-sketch accounting and includes the test harness and Arduino/ESP32
-runtime. Neither value isolates Storevia.
+Historical complete test firmware size is not presented as Storevia-only footprint. No execution-time or stack bound is claimed based on host runs or a single firmware build.
 
-The recorded hardware run used an ESP32-S3 revision 0.2 configured at 240 MHz,
-16 MB flash and 8 MB PSRAM. The current board is disconnected, so there is no
-new firmware measurement for the expanded tests.
-
-## Not measured
-
-- Per-API cycle counts or latency distributions.
-- Isolated library flash contribution.
-- Isolated static RAM contribution.
-- Measured stack high-water or a proven stack bound.
-
-Do not quote whole-firmware size as library footprint. No timing, RAM, flash,
-or stack guarantee is made from the available evidence.
+Future measurements should record the board and CPU clock, exact compiler and optimization flags, representative and boundary inputs, repetition count, benchmark overhead, and minimum/median/maximum cycle counts. Report isolated library bytes separately from runtime and test harness. Treat a stack watermark as an observation, not a proven maximum.

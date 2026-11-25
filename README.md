@@ -2,11 +2,11 @@
 
 # Storevia
 
-Serialization, packed storage, byte-order conversion, and bounded data access.
+Storevia is a modular C99 library for deterministic storage and transfer bookkeeping, including DMA chunk calculations, EEPROM wear-slot selection, pool indexing, and caller-owned stagnation state.
 
 ## Capabilities
 
-The library provides independent C functions for the operations represented by its public headers. Functions are intended for deterministic use in embedded and systems code; consult the API reference for exact mathematical definitions, ranges, and failure behavior.
+The library provides seven independently callable embedded helpers. Each function has a separate public header and implementation file; see the API reference and headers for exact constraints and failure semantics.
 
 - C99 implementation with caller-owned inputs, outputs, and state
 - Separate source translation units for selective integration
@@ -15,16 +15,27 @@ The library provides independent C functions for the operations represented by i
 ## Build and test
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DSTOREVIA_BUILD_TESTS=ON -DSTOREVIA_BUILD_ARCHIVED_MODULE_TESTS=ON -DSTOREVIA_BUILD_MODULE_SOURCE_CHECKS=ON -DSTOREVIA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-For direct integration, include the header for each selected operation and compile its corresponding source file. CMake builds a static library and optional host tests.
+For direct source integration, include the selected header under `include/storevia/` and compile its matching `src/<operation>.c`. For CMake, use `add_subdirectory()` and link `Storevia::Storevia`; after install, use `find_package(Storevia CONFIG REQUIRED)` and the same target.
+
+```c
+#include <stdint.h>
+#include <storevia/dma_chunk_count_u32.h>
+
+int main(void)
+{
+    uint32_t count = 0u;
+    return storevia_dma_chunk_count_u32(10u, 4u, &count) && count == 3u ? 0 : 1;
+}
+```
 
 ## Validation status
 
-The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/storevia/actions). The current product APIs have not yet completed the full independent contract and coverage review. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
+The product namespace migration now covers all seven callable APIs; a normalized source comparison confirmed unchanged production bodies. GCC 16.1.0 strict Debug and Release each passed 22/22 CTest entries, and the installed package consumer passed 1/1. Clang/MSVC, sanitizer and exact-commit CI checks remain pending. Current ESP32-S3 API-level validation: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
 
 ## Documentation
 

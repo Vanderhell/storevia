@@ -1,3 +1,0 @@
-#include "pc_dma_descriptor_span_u32.h"
-#include <stddef.h>
-bool pc_dma_descriptor_span_u32(uint32_t total_bytes,uint32_t max_chunk_bytes,uint32_t descriptor_index,uint32_t *out_offset,uint32_t *out_length){uint32_t q,r,count,offset,remaining;if(out_offset==NULL||out_length==NULL||out_offset==out_length||total_bytes==0u||max_chunk_bytes==0u)return false;q=total_bytes/max_chunk_bytes;r=total_bytes%max_chunk_bytes;count=q+(r!=0u);if(descriptor_index>=count)return false;offset=descriptor_index*max_chunk_bytes;remaining=total_bytes-offset;*out_offset=offset;*out_length=remaining<max_chunk_bytes?remaining:max_chunk_bytes;return true;}

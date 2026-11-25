@@ -1,0 +1,7 @@
+#ifndef STOREVIA_LEGACY_PC_OPT_STAGNATION_COUNT_U32_H
+#define STOREVIA_LEGACY_PC_OPT_STAGNATION_COUNT_U32_H
+
+#include <storevia/opt_stagnation_count_u32.h>
+#define pc_opt_stagnation_count_u32 storevia_opt_stagnation_count_u32
+
+#endif /* STOREVIA_LEGACY_PC_OPT_STAGNATION_COUNT_U32_H */

@@ -1,13 +1,10 @@
-# Storevia Family Guide
+# Functional guide
 
-Project focus: Buffers, DMA, storage and transfer sizing.
+Storevia contains small deterministic helpers for storage and transfer bookkeeping:
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+- **DMA chunking:** count chunks, describe one descriptor, and calculate the final chunk size.
+- **EEPROM wear selection:** choose a minimum- or maximum-wear slot with deterministic tie behavior.
+- **Memory pool indexing:** convert a byte offset to a block index under the documented alignment and capacity rules.
+- **Optimization state:** maintain a caller-owned stagnation counter.
 
-## Catalog families
-
-- `general_helpers`: 9 candidate package(s).
-
-## Readiness
-
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+Each operation is independently includable through its public header. Use [API Reference](API_REFERENCE.md) and the header contract for supported domains and errors.

@@ -1,20 +1,11 @@
-# Storevia Architecture and integration
+# Architecture
 
-## Project layout
+- `include/storevia/` contains the seven installed public headers.
+- `src/` contains one C99 translation unit per public operation.
+- `tests/` contains direct tests, an installed-package consumer, and test-only compatibility headers.
+- `modules/` retains source and test snapshots used by optional local validation; these are not installed.
+- `docs/` records public contracts, validation, and measurements.
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+CMake builds the static target `Storevia::Storevia`, exports package config files for `find_package(Storevia CONFIG)`, and provides unique `STOREVIA_*` options. Production source membership is explicit; tests and retained module checks are opt-in.
 
-## CMake integration
-
-```cmake
-add_subdirectory(path/to/storevia)
-target_link_libraries(your_target PRIVATE storevia)
-```
-
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
-
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+For direct integration, include `include/` and compile only the selected `src/<operation>.c` files. Public APIs use the `storevia_` prefix. The product target declares no required heap, operating-system, or external-library dependency.

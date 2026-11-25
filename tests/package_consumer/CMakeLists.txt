@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(StoreviaConsumer LANGUAGES C)
+find_package(Storevia CONFIG REQUIRED)
+enable_testing()
+add_executable(storevia_consumer main.c)
+target_link_libraries(storevia_consumer PRIVATE Storevia::Storevia)
+add_test(NAME storevia_installed_consumer COMMAND storevia_consumer)

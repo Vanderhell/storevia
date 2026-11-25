@@ -1,0 +1,7 @@
+#ifndef STOREVIA_LEGACY_ROUNDMATH_EEPROM_MIN_WEAR_SLOT_U32_H
+#define STOREVIA_LEGACY_ROUNDMATH_EEPROM_MIN_WEAR_SLOT_U32_H
+
+#include <storevia/eeprom_min_wear_slot_u32.h>
+#define pc_eeprom_min_wear_slot_u32 storevia_eeprom_min_wear_slot_u32
+
+#endif /* STOREVIA_LEGACY_ROUNDMATH_EEPROM_MIN_WEAR_SLOT_U32_H */

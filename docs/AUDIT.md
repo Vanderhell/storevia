@@ -1,30 +1,25 @@
-# Storevia Audit Register
+# Storevia audit register
 
-## Scope
+## Inventory and migration
 
-- Seven callable declarations are present in the root public headers.
-- All seven have direct root CTest programs.
-- All seven implementation files compiled independently through the strict
-  GCC and Clang `storevia_module_sources` targets.
-- The API behavior and boundary/error contracts were inspected against the
-  implementation and direct tests.
+- 7 public callable APIs and 7 implementation translation units.
+- Every callable API has a direct maintained test and preserved module test source.
+- Public names and installed headers use the `storevia_` namespace under `include/storevia/`.
+- A normalized production body comparison verified identical behavior for 7/7 functions; internal path map is retained in the central audit catalog.
 
-## Findings
+## Current validation
 
-| Severity | Finding | Resolution |
-|---|---|---|
-| TEST | `pc_opt_stagnation_count_u32` module test used `NULL` without a direct `<stddef.h>` include; strict Clang rejected it. | Added `<stddef.h>` to the staged module test; GCC and Clang Debug/Release pass. |
-| TEST | Wear-slot tests had only short fixed examples, leaving larger deterministic arrays untested. | Added 100,000 seeded min and max reference comparisons per API, including ties and integer extremes. |
-| BUG | No production defect reproduced in the seven reviewed implementations. | No production algorithm changes made. |
+- The prior repository records a historical suite marker for an earlier test firmware. It is not current source revision API-level hardware verification.
+- GCC 16.1.0 strict Debug and Release each pass **22/22 CTest** entries. The seven preserved module implementations compile as a separate target. The installed Release package consumer passes **1/1**.
+- Clang/MSVC, sanitizer, and exact-commit Actions results remain pending; see [Testing](TESTING.md).
+- ESP32-S3 per-API validation: **HW NOT VERIFIED** until the new firmware is run and its output recorded.
+- Per-API cycles and isolated flash/RAM/stack: **NOT MEASURED** for this source revision.
 
-## Remaining limitations
+## Remaining audit work
 
-- GCC ASan/UBSan and MSVC Debug/Release passed for Storevia on the current
-  tree; the full 17-project host matrix also passed using local runs and
-  private-repository CI evidence.
-- The updated expanded test set was not run on HW because COM36 was absent.
-- Hardware PASS evidence is historical and predates the added EEPROM randomized
-  test cases; current expanded tests are host-only verified.
-- Per-API cycles, isolated flash/RAM and stack bounds are not measured.
-- This is a focused audit of Storevia's seven declared operations, not a proof
-  over all possible compiler, target, or memory configurations.
+- Independently review all seven implementations and the actual numerical/error contracts; direct call coverage does not establish semantic completeness.
+- Verify test-oracle independence, output preservation and boundary coverage against each public contract.
+- Complete available host compiler/sanitizer checks and exact-commit Actions verification.
+- Complete current hardware validation where the authorized test device can be positively identified and safely used.
+
+No production algorithm change is intended in the namespace/build migration.

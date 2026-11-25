@@ -1,0 +1,7 @@
+#ifndef STOREVIA_LEGACY_ROUNDMATH_EEPROM_MAX_WEAR_SLOT_U32_H
+#define STOREVIA_LEGACY_ROUNDMATH_EEPROM_MAX_WEAR_SLOT_U32_H
+
+#include <storevia/eeprom_max_wear_slot_u32.h>
+#define pc_eeprom_max_wear_slot_u32 storevia_eeprom_max_wear_slot_u32
+
+#endif /* STOREVIA_LEGACY_ROUNDMATH_EEPROM_MAX_WEAR_SLOT_U32_H */
