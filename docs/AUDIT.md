@@ -1,25 +1,27 @@
 # Storevia audit register
 
-## Inventory and migration
+## API inventory and provenance
 
-- 7 public callable APIs and 7 implementation translation units.
-- Every callable API has a direct maintained test and preserved module test source.
-- Public names and installed headers use the `storevia_` namespace under `include/storevia/`.
-- A normalized production body comparison verified identical behavior for 7/7 functions; internal path map is retained in the central audit catalog.
+- **8/8 callable public APIs** are declared in `include/storevia/` and have separate direct tests.
+- Seven operations were already in the standalone library; their normalized implementation bodies match the preserved baseline. The saturating remaining-budget operation was part of the accepted Storevia inventory but missing from the standalone implementation. Its original header, source and test were hash-preserved under `tests/oracle/accepted_budget_reference/`; it is now included as an eighth API with a namespaced public header, implementation and independent widened-reference test.
+- The remaining-budget operation returns `max(budget - consumed, 0)` for unsigned 32-bit values. It does not perform modular subtraction.
+- Original module source, tests and hardware records are preserved under `tests/oracle/`. These snapshots are excluded from installation.
 
-## Current validation
+## Confirmed defects and corrections
 
-- The prior repository records a historical suite marker for an earlier test firmware. It is not current source revision API-level hardware verification.
-- GCC 16.1.0 strict Debug and Release each pass **22/22 CTest** entries. The seven preserved module implementations compile as a separate target. The installed Release package consumer passes **1/1**.
-- Clang/MSVC, sanitizer, and exact-commit Actions results remain pending; see [Testing](TESTING.md).
-- ESP32-S3 per-API validation: **HW NOT VERIFIED** until the new firmware is run and its output recorded.
-- Per-API cycles and isolated flash/RAM/stack: **NOT MEASURED** for this source revision.
+1. **Product inventory omission:** the accepted remaining-budget primitive lacked a public implementation despite an accepted source and oracle record. Restored it and added a fixed-seed one-million-case differential test plus boundary Cartesian cases.
+2. **MSVC test build path:** verbose generated oracle target/source names caused a reproducible MSVC C1083 “compiler generated file” failure. CMake now uses short hashed executable targets and short generated source filenames; the full MSVC Debug and Release builds now pass.
 
-## Remaining audit work
+No other production algorithm was changed.
 
-- Independently review all seven implementations and the actual numerical/error contracts; direct call coverage does not establish semantic completeness.
-- Verify test-oracle independence, output preservation and boundary coverage against each public contract.
-- Complete available host compiler/sanitizer checks and exact-commit Actions verification.
-- Complete current hardware validation where the authorized test device can be positively identified and safely used.
+## Current local validation
 
-No production algorithm change is intended in the namespace/build migration.
+- GCC 16.1.0 Debug/Release: **24/24 CTest PASS** each.
+- MSVC 19.42.34444 Debug/Release: **24/24 PASS** each.
+- ClangCL 19.1.5 Debug/Release: **24/24 PASS** each.
+- Preserved module-source compile target: PASS on all six configurations.
+- Installed CMake package consumer, including the restored API: **1/1 PASS**.
+- GCC ASan/UBSan: **NOT RUN**; the installed Windows GCC cannot link `-lasan` or `-lubsan`.
+- Remote CI for the final revision: pending exact-commit workflow check. Current ESP32-S3 API validation: HW NOT VERIFIED. Per-API timing and isolated memory: NOT MEASURED.
+
+Passing these test matrices does not constitute exhaustive mathematical proof. Review remaining detailed contract and oracle-equivalence coverage before declaring the library release-ready.

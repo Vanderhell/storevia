@@ -8,16 +8,22 @@ cmake --build build --parallel
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-Repeat in a separate directory with `-DCMAKE_BUILD_TYPE=Release`. CMake keeps test checks active under `NDEBUG` using `-UNDEBUG` or `/UNDEBUG`.
+Repeat in a separate build directory using `-DCMAKE_BUILD_TYPE=Release`. CMake test targets keep `assert`-based checks active under `NDEBUG`; the new budget test uses explicit checks. The CMake test suite checks each public header separately and includes the aggregate header from C++.
 
-## Current revision results
+## Current source revision results (2026-11-26)
 
-- GCC 16.1.0, strict warnings, Debug and Release: **22/22 CTest PASS** for each configuration.
-- GCC preserved module source compile target: **PASS**.
-- GCC Release installed-package consumer: **1/1 CTest PASS**.
-- Clang/MSVC Debug/Release, GCC AddressSanitizer/UndefinedBehaviorSanitizer, and remote final-commit Actions: **NOT RUN** yet.
-- Each of the 7 public APIs has a direct test source listed in [API Reference](API_REFERENCE.md), with deterministic boundary/reference cases. These test files must be executed on this namespaced revision before a PASS is reported.
+All compiler results use strict warnings and include all 7 preserved oracle tests, all 8 direct public-operation tests, 8 header checks, and a C++ aggregate-header test (**24 CTest entries**):
+
+| Toolchain | Debug | Release |
+|---|---:|---:|
+| GCC 16.1.0 | PASS 24/24 | PASS 24/24 |
+| MSVC 19.42.34444 | PASS 24/24 | PASS 24/24 |
+| ClangCL 19.1.5 | PASS 24/24 | PASS 24/24 |
+
+The preserved module implementation compile target passed in each configuration. The installed `find_package()` C consumer passes 1/1 and calls both a transfer operation and the restored remaining-budget operation.
+
+GCC AddressSanitizer and UndefinedBehaviorSanitizer: **NOT RUN**. A compiler/runtime link probe failed because this Windows GCC package cannot find `-lasan` or `-lubsan`. Remote GitHub Actions status is recorded after the final push; the workflow currently cannot run when GitHub blocks jobs before steps for account billing limits.
 
 ## Hardware
 
-ESP32-S3 current revision API-level result: **HW NOT VERIFIED**. Historical suite-level results are not treated as this revision's hardware pass. Per-API cycle and isolated-memory metrics remain unmeasured.
+Current-revision ESP32-S3 API validation: **HW NOT VERIFIED**. Historical hardware reports are preserved in test archives and do not validate this namespaced source revision. Per-API cycles and isolated flash, static RAM and stack are **NOT MEASURED**.
