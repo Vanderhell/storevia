@@ -22,7 +22,7 @@ All compiler results use strict warnings and include all 7 preserved oracle test
 
 The preserved module implementation compile target passed in each configuration. The installed `find_package()` C consumer passes 1/1 and calls both a transfer operation and the restored remaining-budget operation.
 
-GCC AddressSanitizer and UndefinedBehaviorSanitizer: **NOT RUN**. A compiler/runtime link probe failed because this Windows GCC package cannot find `-lasan` or `-lubsan`. Remote GitHub Actions status is recorded after the final push; the workflow currently cannot run when GitHub blocks jobs before steps for account billing limits.
+GCC AddressSanitizer and UndefinedBehaviorSanitizer: **NOT RUN**. A compiler/runtime link probe failed because this Windows GCC package cannot find `-lasan` or `-lubsan`. GitHub Actions run [45861529459](https://github.com/Vanderhell/storevia/actions/runs/45861529459) for commit `a6ea34eb35cb7b974a5478a171303a43371df58e` had all eight jobs fail before steps. GitHub reports an account payment/spending-limit restriction. No remote build or test ran.
 
 ## Hardware
 

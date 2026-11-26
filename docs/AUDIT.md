@@ -10,7 +10,7 @@
 ## Confirmed defects and corrections
 
 1. **Product inventory omission:** the accepted remaining-budget primitive lacked a public implementation despite an accepted source and oracle record. Restored it and added a fixed-seed one-million-case differential test plus boundary Cartesian cases.
-2. **MSVC test build path:** verbose generated oracle target/source names caused a reproducible MSVC C1083 “compiler generated file” failure. CMake now uses short hashed executable targets and short generated source filenames; the full MSVC Debug and Release builds now pass.
+2. **MSVC test build path:** verbose generated oracle target/source names caused a reproducible MSVC C1083 `compiler generated file` failure. CMake now uses short hashed executable targets and short generated source filenames; the full MSVC Debug and Release builds now pass.
 
 No other production algorithm was changed.
 
@@ -22,6 +22,6 @@ No other production algorithm was changed.
 - Preserved module-source compile target: PASS on all six configurations.
 - Installed CMake package consumer, including the restored API: **1/1 PASS**.
 - GCC ASan/UBSan: **NOT RUN**; the installed Windows GCC cannot link `-lasan` or `-lubsan`.
-- Remote CI for the final revision: pending exact-commit workflow check. Current ESP32-S3 API validation: HW NOT VERIFIED. Per-API timing and isolated memory: NOT MEASURED.
+- Remote CI for commit `a6ea34eb35cb7b974a5478a171303a43371df58e`: NOT RUN; all eight jobs were blocked before steps by GitHub's account payment/spending-limit restriction ([workflow](https://github.com/Vanderhell/storevia/actions/runs/45861529459)). Current ESP32-S3 API validation: HW NOT VERIFIED. Per-API timing and isolated memory: NOT MEASURED.
 
 Passing these test matrices does not constitute exhaustive mathematical proof. Review remaining detailed contract and oracle-equivalence coverage before declaring the library release-ready.
