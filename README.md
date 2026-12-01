@@ -37,7 +37,8 @@ int main(void)
 
 ## Validation status
 
-The local GCC 16.1, MSVC 19.42, and ClangCL 19.1 Debug/Release matrix passes 24/24 tests per configuration. ASan/UBSan and exact-commit remote CI have not run. Current ESP32-S3 API-level validation: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
+GCC 16.1.0, MSVC 19.42, and ClangCL 19.1 each passed 24/24 tests in Debug and Release. ASan and UBSan: NOT RUN. ESP32-S3: HW NOT VERIFIED. Per-function cycles and isolated flash, static RAM, and stack: NOT MEASURED. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
+
 
 ## Documentation
 
