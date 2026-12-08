@@ -1,7 +1,0 @@
-#ifndef STOREVIA_LEGACY_PC_DMA_DESCRIPTOR_SPAN_U32_H
-#define STOREVIA_LEGACY_PC_DMA_DESCRIPTOR_SPAN_U32_H
-
-#include <storevia/dma_descriptor_span_u32.h>
-#define pc_dma_descriptor_span_u32 storevia_dma_descriptor_span_u32
-
-#endif /* STOREVIA_LEGACY_PC_DMA_DESCRIPTOR_SPAN_U32_H */
