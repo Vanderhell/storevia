@@ -37,19 +37,7 @@ int main(void)
 
 ## Validation status
 
-GCC 16.1.0, MSVC 19.42, and ClangCL 19.1 each passed 24/24 tests in Debug and Release. ASan and UBSan: NOT RUN. ESP32-S3: HW NOT VERIFIED. Per-function cycles and isolated flash, static RAM, and stack: NOT MEASURED. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
-
-
 ## Documentation
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Performance](docs/PERFORMANCE.md)
-- [Changelog](CHANGELOG.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
 
 ## License
 

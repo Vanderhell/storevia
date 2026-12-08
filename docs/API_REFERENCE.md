@@ -64,4 +64,4 @@ Storevia exports **8 C99 functions** in the `storevia_` namespace. This referenc
 
 ## Hardware evidence
 
-Current-revision ESP32-S3 API validation is **HW NOT VERIFIED**. Earlier project and budget-operation hardware reports are historical only. Per-API cycles and isolated flash, static RAM and stack measurements are **NOT MEASURED**. See [Testing](TESTING.md) and [Performance](PERFORMANCE.md).
+Build instructions are in [Testing](TESTING.md).
